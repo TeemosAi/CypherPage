@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the Cypher · Fri Dec 11 · Palm Springs Dance Academy</title>
+<meta name="description" content="Free all-styles dance cypher in Palm Springs. Fri Dec 11, 6 to 8PM at Palm Springs Dance Academy. All levels welcome. Save your spot.">
+<meta property="og:title" content="Join the Cypher · Fri Dec 11 · 6PM">
+<meta property="og:description" content="Free all-styles dance cypher in Palm Springs. All levels welcome. Save your spot.">
+<meta property="og:image" content="https://dancehouse-cypher.vercel.app/hero-cypher.jpg">
+<meta property="og:url" content="https://dancehouse-cypher.vercel.app">
+<meta name="twitter:card" content="summary_large_image">
 <script src="./support.js"></script>
 <script>
   window.CLARITY_PROJECT_ID = 'ygz5jwt6wy';
@@ -22,6 +29,7 @@
   #hero-bg.hero-media{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0B0B0C;pointer-events:none}
   #hero-bg .hero-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:cyDriftBg 26s ease-in-out infinite alternate}
   #hero-bg .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+  #hero-bg .hero-fallback,#hero-bg .hero-video{filter:brightness(1.16) saturate(1.12)}
   @keyframes cyDriftBg{0%{transform:scale(1.06) translate3d(0,0,0)}100%{transform:scale(1.16) translate3d(0,-2%,0)}}
   @media (min-width:768px){
     #hero-bg .hero-fallback,#hero-bg .hero-video{object-position:50% 22%}
@@ -168,10 +176,10 @@
 <div style="min-height:100%; background:transparent; color:#F0E6D2; font-family:'Barlow',system-ui,sans-serif; overflow-x:hidden">
 
   <section style="position:relative; height:100svh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:clamp(28px,5vh,52px) clamp(20px,6vw,40px) clamp(24px,4vh,44px); overflow:hidden; text-align:center">
-    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,11,12,.6) 0%, rgba(11,11,12,.26) 34%, rgba(11,11,12,.58) 74%, rgba(11,11,12,.92) 100%)"></div>
-    <div style="position:absolute; inset:0; background:radial-gradient(78% 52% at 50% 52%, rgba(11,11,12,0) 0%, rgba(11,11,12,.6) 100%)"></div>
-    <div style="position:absolute; inset:0; background:radial-gradient(105% 52% at 50% 106%, rgba(255,91,35,.26) 0%, rgba(255,91,35,0) 60%)"></div>
-    <div style="position:absolute; inset:0; background:radial-gradient(60% 40% at 50% 38%, rgba(255,168,120,.12) 0%, rgba(255,168,120,0) 70%)"></div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,11,12,.4) 0%, rgba(11,11,12,.06) 34%, rgba(11,11,12,.32) 74%, rgba(11,11,12,.8) 100%)"></div>
+    <div style="position:absolute; inset:0; background:radial-gradient(78% 52% at 50% 52%, rgba(11,11,12,0) 0%, rgba(11,11,12,.32) 100%)"></div>
+    <div style="position:absolute; inset:0; background:radial-gradient(105% 52% at 50% 106%, rgba(255,91,35,.38) 0%, rgba(255,91,35,0) 60%)"></div>
+    <div style="position:absolute; inset:0; background:radial-gradient(60% 40% at 50% 38%, rgba(255,190,140,.2) 0%, rgba(255,190,140,0) 70%)"></div>
 
     <div style="position:relative; flex:1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; width:100%; max-width:560px; gap:clamp(18px,3.5vh,42px)">
       <div style="display:flex; align-items:center; justify-content:center; gap:clamp(14px,4vw,24px); animation:cyFade .8s ease both">
@@ -200,7 +208,7 @@
 
     <div style="position:relative; display:flex; flex-direction:column; align-items:center; gap:clamp(16px,2.8vh,24px); width:100%; max-width:440px; flex:0 0 auto; margin-top:clamp(20px,3.5vh,36px)">
       <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px">
-        <span style="display:inline-flex; align-items:center; border:1px solid rgba(240,230,210,.28); color:rgba(240,230,210,.8); padding:7px 14px; border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; letter-spacing:.2em; text-transform:uppercase">Oct 16th · 6PM</span>
+        <span style="display:inline-flex; align-items:center; border:1px solid rgba(240,230,210,.28); color:rgba(240,230,210,.8); padding:7px 14px; border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; letter-spacing:.2em; text-transform:uppercase">{{ pillLabel }}</span>
         <span style="display:inline-flex; align-items:center; background:#FF5B23; color:#0B0B0C; padding:7px 14px; border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; letter-spacing:.2em; text-transform:uppercase">Free</span>
       </div>
       <button type="button" onClick="{{ openForm }}" style="width:100%; min-height:66px; padding:0 34px; background:linear-gradient(180deg,#FFB273 0%,#FF7C4E 42%,#FF4A0F 100%); color:#0B0B0C; border:none; border-radius:999px; font-family:'Anton',sans-serif; font-size:22px; letter-spacing:.05em; text-transform:uppercase; cursor:pointer; box-shadow:0 10px 28px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.35); transition:transform .18s cubic-bezier(.22,1,.36,1), filter .18s ease" style-hover="filter:brightness(1.06); transform:scale(1.03)" style-active="transform:scale(.985)">Count me in</button>
@@ -226,7 +234,11 @@
         <sc-if value="{{ showThanks }}" hint-placeholder-val="{{ false }}">
           <div style="text-align:center; padding:8px 0 6px">
             <h2 style="margin:0; font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(34px,9vw,46px); line-height:.95; text-transform:uppercase; color:#FFF8EC">You're in</h2>
-            <p style="margin:14px 0 0; font-size:17px; line-height:1.5; color:rgba(240,230,210,.85)">Thanks! We'll email you once we have more information.</p>
+            <p style="margin:14px 0 0; font-size:17px; line-height:1.5; color:rgba(240,230,210,.85)">Check your email for the details. See you {{ eventDay }} at 6PM.</p>
+            <div style="display:flex; gap:10px; margin-top:20px">
+              <a href="{{ calendarUrl }}" target="_blank" rel="noopener noreferrer" onClick="{{ onCalendar }}" style="flex:1; display:flex; align-items:center; justify-content:center; min-height:52px; background:#FF5B23; color:#0B0B0C; border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; text-decoration:none">Add to calendar</a>
+              <button type="button" onClick="{{ onShare }}" style="flex:1; min-height:52px; background:transparent; color:#F0E6D2; border:1px solid rgba(255,91,35,.6); border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; cursor:pointer">{{ shareLabel }}</button>
+            </div>
             <button type="button" onClick="{{ closeForm }}" style="margin-top:24px; min-height:52px; width:100%; background:transparent; color:#F0E6D2; border:1px solid rgba(240,230,210,.24); border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer" style-hover="border-color:#FF5B23; color:#FF5B23">Done</button>
           </div>
         </sc-if>
@@ -264,6 +276,9 @@
                 </sc-if>
               </div>
 
+              <sc-if value="{{ submitError }}" hint-placeholder-val="{{ false }}">
+                <p role="alert" style="margin:0 0 12px; font-size:14px; line-height:1.45; color:#FF9C7A; text-align:center">{{ submitError }}</p>
+              </sc-if>
               <button type="submit" disabled="{{ submitting }}" style="width:100%; min-height:62px; background:linear-gradient(180deg,#FFB273 0%,#FF7C4E 42%,#FF4A0F 100%); color:#0B0B0C; border:none; border-radius:999px; font-family:'Anton',sans-serif; font-size:21px; letter-spacing:.05em; text-transform:uppercase; cursor:pointer; box-shadow:0 10px 28px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.35); transition:transform .18s cubic-bezier(.22,1,.36,1), filter .18s ease; opacity:{{ submitOpacity }}" style-hover="filter:brightness(1.06); transform:scale(1.02)" style-active="transform:scale(.985)">{{ submitLabel }}</button>
               <p style="margin:0; text-align:center; font-size:12px; line-height:1.5; color:rgba(240,230,210,.38)">We only use your email for cypher updates. Nothing else.</p>
             </form>
@@ -275,10 +290,21 @@
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;counterThreshold&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;section&quot;:&quot;Signups&quot;},&quot;startingCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:11,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:500,&quot;section&quot;:&quot;Signups&quot;}}">
-const CYPHER_WEBHOOK_URL = 'https://n8n-jhurb509dci6d5c3cpkmwj2s.178.104.189.34.sslip.io/webhook/cypher-signup?token=cypher-oct2-psda-2026';
-const CYPHER_SHEET_ID = '1TOJ1EGnwB9ubvatEkMAQXZFVTyc0EMsHKF6V-Pjzi8o';
-const CYPHER_SHEET_COUNT_URL = 'https://docs.google.com/spreadsheets/d/' + CYPHER_SHEET_ID + '/gviz/tq?tqx=out:json&headers=1&tq=' + encodeURIComponent('select count(A)');
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;counterThreshold&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;section&quot;:&quot;Signups&quot;},&quot;startingCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:500,&quot;section&quot;:&quot;Signups&quot;}}">
+// Change these per event.
+const EVENT = {
+  id: 'dec11-2026',
+  pill: 'Fri Dec 11 · 6PM',
+  day: 'Fri Dec 11',
+  token: 'cypher-dec11-psda-2026',
+  calendarUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cypher+at+Palm+Springs+Dance+Academy&dates=20261211T180000/20261211T200000&ctz=America/Los_Angeles&location=611+S+Palm+Canyon+Dr+Ste+11,+Palm+Springs,+CA+92264',
+  shareText: 'Free dance cypher in Palm Springs, Fri Dec 11 at 6PM. All levels. Come with me.',
+  pageUrl: 'https://dancehouse-cypher.vercel.app'
+};
+const N8N_BASE = 'https://n8n-jhurb509dci6d5c3cpkmwj2s.178.104.189.34.sslip.io/webhook';
+const CYPHER_WEBHOOK_URL = N8N_BASE + '/cypher-signup?token=' + EVENT.token;
+const CYPHER_COUNT_URL = N8N_BASE + '/cypher-count';
+const SIGNUP_ERROR = 'Something went wrong on our end. Please try again, or email bboyricebowl@gmail.com and we will add you.';
 
 function clarityEvent(name) {
   try {
@@ -327,7 +353,7 @@ function parseCount(payload) {
 }
 
 class Component extends DCLogic {
-  state = { name: '', email: '', age: '', errors: {}, submitted: false, submitting: false, count: null, modalOpen: false };
+  state = { name: '', email: '', age: '', errors: {}, submitted: false, submitting: false, submitError: '', shared: false, count: null, modalOpen: false };
 
   setCount(n) {
     if (n == null || !Number.isFinite(n)) return;
@@ -335,22 +361,14 @@ class Component extends DCLogic {
   }
 
   loadSignupCount() {
-    const read = (url) => fetch(url, { method: 'GET', cache: 'no-store' })
+    return fetch(CYPHER_COUNT_URL, { method: 'GET', cache: 'no-store' })
       .then((res) => res.text())
-      .then((text) => parseCount(text));
-    return Promise.allSettled([read(CYPHER_SHEET_COUNT_URL), read(CYPHER_WEBHOOK_URL)])
-      .then((results) => {
-        for (let i = 0; i < results.length; i++) {
-          if (results[i].status === 'fulfilled' && results[i].value != null) {
-            this.setCount(results[i].value);
-            return;
-          }
-        }
-      });
+      .then((text) => this.setCount(parseCount(text)))
+      .catch(() => {});
   }
 
   componentDidMount() {
-    const start = this.props.startingCount ?? 11;
+    const start = this.props.startingCount ?? 0;
     this.setState({ count: start });
     this.loadSignupCount();
     this._onKey = (e) => { if (e.key === 'Escape') this.setState({ modalOpen: false }); };
@@ -382,30 +400,37 @@ class Component extends DCLogic {
     const errors = this.validate();
     if (Object.keys(errors).length) { this.setState({ errors: errors }); return; }
     const s = this.state;
-    this.setState({ submitting: true });
+    this.setState({ submitting: true, submitError: '' });
     fetch(CYPHER_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: s.name, email: s.email, age: s.age, time: '6pm', optIn: true })
+      body: JSON.stringify({ name: s.name.trim(), email: s.email.trim(), age: s.age, time: '6pm', event: EVENT.id, optIn: true })
     })
-      .then((res) => res.json())
+      .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
       .then((data) => {
         const parsed = parseCount(data);
-        const next = parsed != null ? parsed : (this.state.count ?? 11) + 1;
+        const next = parsed != null ? parsed : (this.state.count || 0) + 1;
         this.setState({ submitted: true, submitting: false, errors: {}, count: next });
         clarityEvent('signup_success');
         clarityUpgrade('rsvp-submitted');
       })
       .catch(() => {
-        this.setState({ submitted: true, submitting: false, errors: {}, count: (this.state.count ?? 11) + 1 });
-        clarityEvent('signup_success');
-        clarityUpgrade('rsvp-submitted');
+        this.setState({ submitting: false, submitError: SIGNUP_ERROR });
+        clarityEvent('signup_error');
       });
+  };
+
+  onShare = () => {
+    clarityEvent('share_click');
+    const data = { title: 'Join the Cypher', text: EVENT.shareText, url: EVENT.pageUrl };
+    if (navigator.share) { navigator.share(data).catch(() => {}); return; }
+    const done = () => this.setState({ shared: true });
+    try { navigator.clipboard.writeText(EVENT.shareText + ' ' + EVENT.pageUrl).then(done, done); } catch (e) { done(); }
   };
 
   renderVals() {
     const s = this.state;
-    const threshold = this.props.counterThreshold ?? 1;
+    const threshold = this.props.counterThreshold ?? 3;
     const displayCount = s.count || 0;
     const ages = [];
     for (let a = 7; a <= 12; a++) ages.push({ value: String(a), label: String(a) });
@@ -429,7 +454,14 @@ class Component extends DCLogic {
       submitLabel: s.submitting ? 'Counting you in…' : 'Count me in',
       submitOpacity: s.submitting ? 0.7 : 1,
       showCount: s.count != null && s.count >= threshold,
-      countLabel: 'Fri Oct 16 · ' + displayCount + ' dancers signed up'
+      countLabel: EVENT.day + ' · ' + displayCount + (displayCount === 1 ? ' dancer' : ' dancers') + ' signed up',
+      pillLabel: EVENT.pill,
+      eventDay: EVENT.day,
+      calendarUrl: EVENT.calendarUrl,
+      onCalendar: () => clarityEvent('calendar_click'),
+      onShare: this.onShare,
+      shareLabel: s.shared ? 'Link copied' : 'Bring a friend',
+      submitError: s.submitError || false
     };
   }
 }
