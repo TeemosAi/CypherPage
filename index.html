@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join the Cypher · Fri Dec 11 · Palm Springs Dance Academy</title>
-<meta name="description" content="Free all-styles dance cypher in Palm Springs. Fri Dec 11, 6 to 8PM at Palm Springs Dance Academy. All levels welcome. Save your spot.">
-<meta property="og:title" content="Join the Cypher · Fri Dec 11 · 6PM">
-<meta property="og:description" content="Free all-styles dance cypher in Palm Springs. All levels welcome. Save your spot.">
-<meta property="og:image" content="https://dancehouse-cypher.vercel.app/hero-cypher-desktop.jpg">
-<meta property="og:url" content="https://dancehouse-cypher.vercel.app">
-<meta name="twitter:card" content="summary_large_image">
-<script src="./support.js"></script>
-<script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thanks for coming to the Cypher | Palm Springs Dance Academy</title>
+  <meta name="description" content="Thanks for dancing with Palm Springs Dance Academy and Desert Peeps. Ask the Academy about hip-hop classes in Palm Springs.">
+  <meta property="og:title" content="Thanks for coming to the Cypher">
+  <meta property="og:description" content="Keep dancing with Palm Springs Dance Academy. Ask about hip-hop classes in Palm Springs.">
+  <meta property="og:image" content="https://dancehouse-cypher.vercel.app/hero-cypher-desktop.jpg">
+  <meta property="og:url" content="https://dancehouse-cypher.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script>
   window.CLARITY_PROJECT_ID = 'ygz5jwt6wy';
   (function (c, l, a, r, i, t, y) {
     if (!i || i === 'YOUR_CLARITY_PROJECT_ID' || l.getElementById('clarity-script')) return;
@@ -24,436 +26,41 @@
     y.parentNode.insertBefore(t, y);
   })(window, document, 'clarity', 'script', window.CLARITY_PROJECT_ID);
 </script>
-<script type="module" src="./clarity.js"></script>
-<style>
-  #hero-bg.hero-media{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0B0B0C;pointer-events:none}
-  #hero-bg .hero-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;animation:cyDriftBg 26s ease-in-out infinite alternate}
-  #hero-bg .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-  #hero-bg .hero-fallback,#hero-bg .hero-video{filter:brightness(1.16) saturate(1.12)}
-  @keyframes cyDriftBg{0%{transform:scale(1.06) translate3d(0,0,0)}100%{transform:scale(1.16) translate3d(0,-2%,0)}}
-  @media (min-width:768px){
-    #hero-bg .hero-fallback,#hero-bg .hero-video{object-position:50% 50%}
-  }
-  @media (min-width:1100px){
-    #hero-bg .hero-fallback,#hero-bg .hero-video{object-position:50% 46%}
-  }
-  @media (prefers-reduced-motion:reduce){
-    #hero-bg .hero-fallback{animation:none}
-    #hero-bg .hero-video{display:none !important}
-  }
-  #dc-root{position:relative;z-index:1;background:transparent}
-</style>
-<script>
-(function () {
-  var unlockBound = false;
-  function prefersReducedMotion() {
-    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-  function allVideos() {
-    return document.querySelectorAll('video.hero-video');
-  }
-  function playSafe(v) {
-    if (!v || prefersReducedMotion()) return;
-    try {
-      v.muted = true;
-      v.defaultMuted = true;
-      v.volume = 0;
-      v.setAttribute('muted', 'muted');
-    } catch (e) {}
-    var p = v.play();
-    if (p && typeof p.catch === 'function') p.catch(function () {});
-  }
-  function playAll() {
-    var nodes = allVideos();
-    for (var i = 0; i < nodes.length; i++) playSafe(nodes[i]);
-  }
-  function bindUnlock() {
-    if (unlockBound) return;
-    unlockBound = true;
-    function onGesture() { playAll(); }
-    ['touchstart', 'touchend', 'pointerdown', 'click', 'scroll'].forEach(function (evt) {
-      document.addEventListener(evt, onGesture, { passive: true, capture: true });
-    });
-  }
-  function wire(v) {
-    if (!v || v.dataset.loopWired === '1') return;
-    v.dataset.loopWired = '1';
-    v.muted = true;
-    v.defaultMuted = true;
-    v.volume = 0;
-    v.loop = true;
-    v.autoplay = true;
-    v.playsInline = true;
-    v.setAttribute('muted', 'muted');
-    v.setAttribute('autoplay', 'autoplay');
-    v.setAttribute('playsinline', 'true');
-    v.setAttribute('webkit-playsinline', 'true');
-    v.setAttribute('x5-playsinline', 'true');
-    v.removeAttribute('controls');
-    if (!v.getAttribute('src') && !v.querySelector('source')) {
-      v.src = 'hero-cypher.mp4';
-    }
-    v.addEventListener('ended', function () {
-      try { v.currentTime = 0; } catch (e) {}
-      playSafe(v);
-    });
-    ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'playing'].forEach(function (evt) {
-      v.addEventListener(evt, function () { playSafe(v); });
-    });
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) playSafe(v);
-    });
-    window.addEventListener('pageshow', function () { playSafe(v); });
-    bindUnlock();
-    try { v.load(); } catch (e) {}
-    playSafe(v);
-    setTimeout(function () { playSafe(v); }, 250);
-    setTimeout(function () { playSafe(v); }, 800);
-    setTimeout(function () { playSafe(v); }, 2000);
-    setTimeout(function () { playSafe(v); }, 4000);
-  }
-  function scan() {
-    var nodes = allVideos();
-    for (var i = 0; i < nodes.length; i++) wire(nodes[i]);
-  }
-  bindUnlock();
-  scan();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan);
-  window.addEventListener('load', function () { scan(); playAll(); });
-  window.addEventListener('pageshow', function () { scan(); playAll(); });
-  if (window.MutationObserver) {
-    new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
-  } else {
-    setTimeout(scan, 500);
-    setTimeout(scan, 1500);
-  }
-})();
-</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #0B0B0C; color: #FFF8EC; font: 500 1rem/1.55 Barlow, system-ui, sans-serif; }
+    .hero-bg, .hero-bg img { position: fixed; inset: 0; width: 100%; height: 100%; }
+    .hero-bg img { object-fit: cover; object-position: 50% 55%; }
+    .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,12,.62), rgba(11,11,12,.72) 53%, rgba(11,11,12,.85)), radial-gradient(ellipse at bottom, rgba(255,91,35,.55), transparent 68%); }
+    main { position: relative; display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: clamp(26px, 6vh, 58px) 20px; }
+    .panel { width: min(100%, 560px); text-align: center; padding: clamp(24px, 6vw, 50px); background: rgba(11,11,12,.75); border: 1px solid rgba(240,230,210,.22); border-radius: 18px; box-shadow: 0 24px 72px rgba(0,0,0,.45); }
+    .logos { display: flex; gap: 15px; justify-content: center; align-items: center; margin-bottom: clamp(20px, 5vh, 34px); font-size: 1.25rem; }
+    .logos img { display: block; width: clamp(54px, 15vw, 74px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid rgba(240,230,210,.28); }
+    h1 { margin: 0; font: 400 clamp(2.2rem, 9vw, 4.25rem)/1 Anton, Impact, sans-serif; text-transform: uppercase; text-wrap: balance; }
+    h1 span { color: #FF9A60; }
+    p { max-width: 34ch; margin: 18px auto 0; color: #F4EADB; font-size: clamp(1.02rem, 3vw, 1.2rem); text-wrap: pretty; }
+    .cta { display: block; margin: 26px auto 0; max-width: 340px; padding: 14px 18px; text-decoration: none; text-transform: uppercase; font: 700 1.24rem/1.3 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .05em; border-radius: 999px; background: linear-gradient(#FFB273, #FF6A35); color: #0B0B0C; }
+    .cta:hover { background: #FFAD74; }
+    .cta:focus-visible { outline: 3px solid #FFF8EC; outline-offset: 5px; }
+  </style>
 </head>
 <body>
-<div id="hero-bg" class="hero-media" aria-hidden="true">
-  <picture>
-    <source media="(min-width:768px)" srcset="hero-cypher-desktop.jpg" />
-    <img class="hero-fallback" src="hero-cypher-mobile.jpg" alt="" decoding="async" fetchpriority="high" />
+  <picture class="hero-bg" aria-hidden="true">
+    <source media="(min-width: 768px)" srcset="./hero-cypher-desktop.jpg">
+    <img src="./hero-cypher-mobile.jpg" alt="" fetchpriority="high">
   </picture>
-</div>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet" />
-<style>
-  *{box-sizing:border-box}
-  html,body{height:100%;margin:0;padding:0;background:#0B0B0C}
-  #dc-root,#dc-root>.sc-host{height:100%;min-height:100%}
-  body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  a{color:#FF5B23;text-decoration:none}
-  a:hover{color:#FF7C4E}
-  input,select{font-family:inherit}
-  input:focus,select:focus{outline:2px solid #FF5B23;outline-offset:2px}
-  ::placeholder{color:rgba(240,230,210,.34)}
-  select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23F0E6D2' d='M1.4 1.4L6 6l4.6-4.6L12 2.8 6 8.8 0 2.8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px;cursor:pointer}
-  select option{background:#121213;color:#F0E6D2}
-  @keyframes cyRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-  @keyframes cyFade{from{opacity:0}to{opacity:1}}
-  @keyframes cyPop{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
-  @keyframes cyPulse{0%,100%{opacity:.45}50%{opacity:1}}
-  @keyframes cyDrift{0%{transform:scale(1.06) translate3d(0,0,0)}100%{transform:scale(1.16) translate3d(0,-2%,0)}}
-</style>
-</helmet>
-<div style="min-height:100%; background:transparent; color:#F0E6D2; font-family:'Barlow',system-ui,sans-serif; overflow-x:hidden">
-
-  <section style="position:relative; height:100svh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:clamp(28px,5vh,52px) clamp(20px,6vw,40px) clamp(24px,4vh,44px); overflow:hidden; text-align:center">
-    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,11,12,.4) 0%, rgba(11,11,12,.06) 34%, rgba(11,11,12,.32) 74%, rgba(11,11,12,.8) 100%)"></div>
-    <div style="position:absolute; inset:0; background:radial-gradient(78% 52% at 50% 52%, rgba(11,11,12,0) 0%, rgba(11,11,12,.32) 100%)"></div>
-    <div style="position:absolute; inset:0; background:radial-gradient(105% 52% at 50% 106%, rgba(255,91,35,.38) 0%, rgba(255,91,35,0) 60%)"></div>
-    <div style="position:absolute; inset:0; background:radial-gradient(60% 40% at 50% 38%, rgba(255,190,140,.2) 0%, rgba(255,190,140,0) 70%)"></div>
-
-    <div style="position:relative; flex:1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; width:100%; max-width:560px; gap:clamp(18px,3.5vh,42px)">
-      <div style="display:flex; align-items:center; justify-content:center; gap:clamp(14px,4vw,24px); animation:cyFade .8s ease both">
-        <a href="https://www.instagram.com/palmspringsdanceacademy" target="_blank" rel="noopener noreferrer" aria-label="Palm Springs Dance Academy" style="display:flex; flex-shrink:0; color:inherit" style-hover="opacity:.78">
-          <img src="logo-psda-tight.png" alt="Palm Springs Dance Academy" style="width:clamp(64px,18vw,80px); height:clamp(64px,18vw,80px); border-radius:50%; object-fit:cover; background:#2E2B2A; border:1px solid rgba(240,230,210,.18); box-shadow:0 6px 20px rgba(0,0,0,.45)" />
-        </a>
-        <span style="font-family:'Barlow Condensed',sans-serif; font-size:clamp(15px,2.4vh,20px); color:rgba(240,230,210,.4); line-height:1; flex-shrink:0" aria-hidden="true">×</span>
-        <a href="https://www.instagram.com/desert.peeps" target="_blank" rel="noopener noreferrer" aria-label="Desert Peeps" style="display:flex; flex-shrink:0; color:inherit" style-hover="opacity:.78">
-          <img src="logo-desert-peeps.jpg" alt="Desert Peeps" style="width:clamp(64px,18vw,80px); height:clamp(64px,18vw,80px); border-radius:50%; object-fit:cover; background:#0B0B0C; border:1px solid rgba(240,230,210,.18); box-shadow:0 6px 20px rgba(0,0,0,.45)" />
-        </a>
+  <main>
+    <section class="panel" aria-labelledby="cypher-thanks">
+      <div class="logos">
+        <img src="./logo-psda-tight.png" alt="Palm Springs Dance Academy" width="74" height="74">
+        <span aria-hidden="true">×</span>
+        <img src="./logo-desert-peeps.jpg" alt="Desert Peeps" width="74" height="74">
       </div>
-
-      <sc-if value="{{ showCount }}" hint-placeholder-val="{{ true }}">
-        <div style="display:inline-flex; align-items:center; gap:9px; padding:8px 16px; border:1px solid rgba(255,91,35,.45); border-radius:999px; background:rgba(255,91,35,.08); font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#FFD3C0">
-          <span style="width:7px; height:7px; border-radius:50%; background:#FF5B23; animation:cyPulse 2s ease-in-out infinite"></span>
-          <span>{{ countLabel }}</span>
-        </div>
-      </sc-if>
-
-      <div style="animation:cyRise .8s ease both">
-        <h1 style="margin:0; font-family:'Anton',sans-serif; font-weight:400; font-size:min(clamp(52px,15vw,104px),12vh); line-height:.88; letter-spacing:-.015em; text-transform:uppercase; color:#FFF8EC; text-shadow:0 4px 18px rgba(0,0,0,.75), 0 18px 60px rgba(0,0,0,.6)">Join the <span style="color:#FF8348; text-shadow:0 4px 18px rgba(0,0,0,.6)">Cypher</span></h1>
-        <p style="margin:clamp(16px,3vh,28px) auto 0; max-width:30ch; font-size:min(clamp(17px,4.4vw,21px),3.8vh); line-height:1.5; color:#F4EADB; text-shadow:0 2px 14px rgba(0,0,0,.7); text-wrap:pretty">We practice at the studio. Come show off your moves, or come learn something new.</p>
-      </div>
-
-    </div>
-
-    <div style="position:relative; display:flex; flex-direction:column; align-items:center; gap:clamp(16px,2.8vh,24px); width:100%; max-width:440px; flex:0 0 auto; margin-top:clamp(20px,3.5vh,36px)">
-      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px">
-        <span style="display:inline-flex; align-items:center; border:1px solid rgba(240,230,210,.28); color:rgba(240,230,210,.8); padding:7px 14px; border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; letter-spacing:.2em; text-transform:uppercase">{{ pillLabel }}</span>
-        <span style="display:inline-flex; align-items:center; background:#FF5B23; color:#0B0B0C; padding:7px 14px; border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; letter-spacing:.2em; text-transform:uppercase">Free</span>
-      </div>
-      <button type="button" onClick="{{ openForm }}" style="width:100%; min-height:66px; padding:0 34px; background:linear-gradient(180deg,#FFB273 0%,#FF7C4E 42%,#FF4A0F 100%); color:#0B0B0C; border:none; border-radius:999px; font-family:'Anton',sans-serif; font-size:22px; letter-spacing:.05em; text-transform:uppercase; cursor:pointer; box-shadow:0 10px 28px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.35); transition:transform .18s cubic-bezier(.22,1,.36,1), filter .18s ease" style-hover="filter:brightness(1.06); transform:scale(1.03)" style-active="transform:scale(.985)">Count me in</button>
-
-      <div style="display:flex; flex-direction:column; align-items:center; gap:5px; font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:rgba(240,230,210,.42); text-align:center; line-height:1.4">
-        <a href="https://www.google.com/maps/place/Nickerson-Rossi%27s+Dance+House/@33.8133709,-116.5462618,17z/data=!3m1!4b1!4m6!3m5!1s0x80db1b33a8784285:0x9418585c100c8198!8m2!3d33.8133709!4d-116.5462618!16s%2Fg%2F11rqxzvbyn" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none; letter-spacing:inherit" style-hover="color:#FF8348">Location: Nickerson-Rossi's Dance House · 611 S Palm Canyon Dr Ste 11, Palm Springs, CA 92264</a>
-        <span>Questions? <a href="mailto:bboyricebowl@gmail.com" style="color:#FF8348; letter-spacing:.04em; text-transform:none">bboyricebowl@gmail.com</a></span>
-      </div>
-    </div>
-  </section>
-
-  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:clamp(14px,4vw,32px); overflow-y:auto; background:rgba(6,6,7,.72); backdrop-filter:blur(16px) saturate(.9); -webkit-backdrop-filter:blur(16px) saturate(.9); animation:cyFade .25s ease both">
-      <div style="position:relative; width:100%; max-width:470px; margin:auto; background:#121213; border:1px solid rgba(240,230,210,.1); border-radius:16px; padding:clamp(24px,6vw,34px); box-shadow:0 40px 90px rgba(0,0,0,.6); animation:cyPop .32s cubic-bezier(.22,1,.36,1) both">
-        <div style="position:absolute; top:0; left:50%; transform:translateX(-50%); width:120px; height:3px; background:#FF5B23; border-radius:0 0 3px 3px"></div>
-        <button type="button" onClick="{{ closeForm }}" aria-label="Close" style="position:absolute; top:10px; right:10px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:transparent; border:none; color:rgba(240,230,210,.45); font-size:22px; line-height:1; cursor:pointer" style-hover="color:#F0E6D2">×</button>
-
-        <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:18px">
-          <img src="logo-psda-tight.png" alt="Palm Springs Dance Academy" style="width:38px; height:38px; border-radius:50%; object-fit:cover; background:#2E2B2A" />
-          <img src="logo-desert-peeps.jpg" alt="Desert Peeps" style="width:38px; height:38px; border-radius:50%; object-fit:contain; background:#0B0B0C; border:1px solid rgba(240,230,210,.14)" />
-        </div>
-
-        <sc-if value="{{ showThanks }}" hint-placeholder-val="{{ false }}">
-          <div style="text-align:center; padding:8px 0 6px">
-            <h2 style="margin:0; font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(34px,9vw,46px); line-height:.95; text-transform:uppercase; color:#FFF8EC">You're in</h2>
-            <p style="margin:14px 0 0; font-size:17px; line-height:1.5; color:rgba(240,230,210,.85)">Check your email for the details. See you {{ eventDay }} at 6PM.</p>
-            <div style="display:flex; gap:10px; margin-top:20px">
-              <a href="{{ calendarUrl }}" target="_blank" rel="noopener noreferrer" onClick="{{ onCalendar }}" style="flex:1; display:flex; align-items:center; justify-content:center; min-height:52px; background:#FF5B23; color:#0B0B0C; border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; text-decoration:none">Add to calendar</a>
-              <button type="button" onClick="{{ onShare }}" style="flex:1; min-height:52px; background:transparent; color:#F0E6D2; border:1px solid rgba(255,91,35,.6); border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; cursor:pointer">{{ shareLabel }}</button>
-            </div>
-            <button type="button" onClick="{{ closeForm }}" style="margin-top:24px; min-height:52px; width:100%; background:transparent; color:#F0E6D2; border:1px solid rgba(240,230,210,.24); border-radius:999px; font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer" style-hover="border-color:#FF5B23; color:#FF5B23">Done</button>
-          </div>
-        </sc-if>
-
-        <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
-          <div>
-            <h2 style="margin:0; font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(26px,7vw,34px); line-height:1.02; letter-spacing:-.01em; text-transform:uppercase; color:#FFF8EC; text-align:center">Save your spot at the <span style="color:#FF5B23">cypher</span></h2>
-            <p style="margin:12px 0 0; font-size:15px; line-height:1.5; color:rgba(240,230,210,.62); text-align:center; text-wrap:pretty">A cypher is an open circle. One dancer goes at a time, everybody else hypes them up. No routine, no audition.</p>
-
-            <form onSubmit="{{ onSubmit }}" style="display:flex; flex-direction:column; gap:20px; margin-top:24px">
-
-              <div style="display:flex; flex-direction:column; gap:8px">
-                <input id="name" type="text" inputmode="text" autocomplete="name" placeholder="Name" value="{{ name }}" onChange="{{ onName }}" data-clarity-mask="true" style="width:100%; min-height:56px; padding:0 16px; font-size:16px; color:#F0E6D2; background:rgba(255,255,255,.05); border:1px solid rgba(240,230,210,.16); border-radius:12px" />
-                <sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}">
-                  <span style="font-size:14px; color:#FF7C4E">{{ errName }}</span>
-                </sc-if>
-              </div>
-
-              <div style="display:flex; flex-direction:column; gap:8px">
-                <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" value="{{ email }}" onChange="{{ onEmail }}" data-clarity-mask="true" style="width:100%; min-height:56px; padding:0 16px; font-size:16px; color:#F0E6D2; background:rgba(255,255,255,.05); border:1px solid rgba(240,230,210,.16); border-radius:12px" />
-                <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}">
-                  <span style="font-size:14px; color:#FF7C4E">{{ errEmail }}</span>
-                </sc-if>
-              </div>
-
-              <div style="display:flex; flex-direction:column; gap:8px">
-                <select id="age" value="{{ age }}" onChange="{{ onAge }}" aria-label="Kid's age (if applicable)" style="width:100%; min-height:56px; padding:0 16px; font-size:16px; color:{{ ageColor }}; background:rgba(255,255,255,.05); border:1px solid rgba(240,230,210,.16); border-radius:12px">
-                  <option value="" disabled>Kid's age (if applicable)</option>
-                  <sc-for list="{{ ageOpts }}" as="opt" hint-placeholder-count="12">
-                    <option value="{{ opt.value }}">{{ opt.label }}</option>
-                  </sc-for>
-                </select>
-                <sc-if value="{{ errAge }}" hint-placeholder-val="{{ false }}">
-                  <span style="font-size:14px; color:#FF7C4E">{{ errAge }}</span>
-                </sc-if>
-              </div>
-
-              <sc-if value="{{ submitError }}" hint-placeholder-val="{{ false }}">
-                <p role="alert" style="margin:0 0 12px; font-size:14px; line-height:1.45; color:#FF9C7A; text-align:center">{{ submitError }}</p>
-              </sc-if>
-              <button type="submit" disabled="{{ submitting }}" style="width:100%; min-height:62px; background:linear-gradient(180deg,#FFB273 0%,#FF7C4E 42%,#FF4A0F 100%); color:#0B0B0C; border:none; border-radius:999px; font-family:'Anton',sans-serif; font-size:21px; letter-spacing:.05em; text-transform:uppercase; cursor:pointer; box-shadow:0 10px 28px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.35); transition:transform .18s cubic-bezier(.22,1,.36,1), filter .18s ease; opacity:{{ submitOpacity }}" style-hover="filter:brightness(1.06); transform:scale(1.02)" style-active="transform:scale(.985)">{{ submitLabel }}</button>
-              <p style="margin:0; text-align:center; font-size:12px; line-height:1.5; color:rgba(240,230,210,.38)">We only use your email for cypher updates. Nothing else.</p>
-            </form>
-          </div>
-        </sc-if>
-      </div>
-    </div>
-  </sc-if>
-</div>
-
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;counterThreshold&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;section&quot;:&quot;Signups&quot;},&quot;startingCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:500,&quot;section&quot;:&quot;Signups&quot;}}">
-// Change these per event.
-const EVENT = {
-  id: 'dec11-2026',
-  pill: 'Fri Dec 11 · 6PM',
-  day: 'Fri Dec 11',
-  token: 'cypher-dec11-psda-2026',
-  calendarUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cypher+at+Palm+Springs+Dance+Academy&dates=20261211T180000/20261211T200000&ctz=America/Los_Angeles&location=611+S+Palm+Canyon+Dr+Ste+11,+Palm+Springs,+CA+92264',
-  shareText: 'Free dance cypher in Palm Springs, Fri Dec 11 at 6PM. All levels. Come with me.',
-  pageUrl: 'https://dancehouse-cypher.vercel.app'
-};
-const N8N_BASE = 'https://n8n-jhurb509dci6d5c3cpkmwj2s.178.104.189.34.sslip.io/webhook';
-const CYPHER_WEBHOOK_URL = N8N_BASE + '/cypher-signup?token=' + EVENT.token;
-const CYPHER_COUNT_URL = N8N_BASE + '/cypher-count';
-const SIGNUP_ERROR = 'Something went wrong on our end. Please try again, or email bboyricebowl@gmail.com and we will add you.';
-
-function clarityEvent(name) {
-  try {
-    if (typeof window.clarity === 'function') window.clarity('event', name);
-  } catch (e) {}
-}
-
-function clarityUpgrade(reason) {
-  try {
-    if (typeof window.clarity === 'function') window.clarity('upgrade', reason);
-  } catch (e) {}
-}
-
-function parseCount(payload) {
-  if (payload == null || payload === false) return null;
-  if (typeof payload === 'number') return Number.isFinite(payload) ? Math.max(0, Math.floor(payload)) : null;
-  if (typeof payload === 'string') {
-    const trimmed = payload.trim();
-    const gviz = trimmed.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)\s*;?\s*$/);
-    if (gviz) {
-      try { return parseCount(JSON.parse(gviz[1])); } catch (e) {}
-    }
-    if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
-      try { return parseCount(JSON.parse(trimmed)); } catch (e) {}
-    }
-    const n = Number(trimmed);
-    return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : null;
-  }
-  if (Array.isArray(payload)) {
-    if (!payload.length) return 0;
-    const nested = payload.map(parseCount).filter((n) => n != null);
-    if (nested.length === 1 && payload.length === 1) return nested[0];
-    return payload.length;
-  }
-  if (typeof payload === 'object') {
-    const cell = payload.table && payload.table.rows && payload.table.rows[0] && payload.table.rows[0].c && payload.table.rows[0].c[0];
-    if (cell && Number.isFinite(cell.v)) return Math.max(0, Math.floor(cell.v));
-    const keys = ['count', 'total', 'signups', 'rows', 'rowCount'];
-    for (let i = 0; i < keys.length; i++) {
-      const n = parseCount(payload[keys[i]]);
-      if (n != null) return n;
-    }
-    if (payload.data != null) return parseCount(payload.data);
-  }
-  return null;
-}
-
-class Component extends DCLogic {
-  state = { name: '', email: '', age: '', errors: {}, submitted: false, submitting: false, submitError: '', shared: false, count: null, modalOpen: false };
-
-  setCount(n) {
-    if (n == null || !Number.isFinite(n)) return;
-    this.setState({ count: n });
-  }
-
-  loadSignupCount() {
-    return fetch(CYPHER_COUNT_URL, { method: 'GET', cache: 'no-store' })
-      .then((res) => res.text())
-      .then((text) => this.setCount(parseCount(text)))
-      .catch(() => {});
-  }
-
-  componentDidMount() {
-    const start = this.props.startingCount ?? 0;
-    this.setState({ count: start });
-    this.loadSignupCount();
-    this._onKey = (e) => { if (e.key === 'Escape') this.setState({ modalOpen: false }); };
-    document.addEventListener('keydown', this._onKey);
-  }
-
-  componentWillUnmount() {
-    if (this._onKey) document.removeEventListener('keydown', this._onKey);
-  }
-
-  setField(key) {
-    return (e) => {
-      const v = e.target.value;
-      this.setState(s => ({ [key]: v, errors: Object.assign({}, s.errors, { [key]: null }) }));
-    };
-  }
-
-  validate() {
-    const s = this.state;
-    const errors = {};
-    if (!s.name.trim()) errors.name = 'Please add your name.';
-    if (!s.email.trim()) errors.email = 'Please add your email.';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim())) errors.email = "That email doesn't look right.";
-    return errors;
-  }
-
-  onSubmit = (e) => {
-    e.preventDefault();
-    const errors = this.validate();
-    if (Object.keys(errors).length) { this.setState({ errors: errors }); return; }
-    const s = this.state;
-    this.setState({ submitting: true, submitError: '' });
-    fetch(CYPHER_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: s.name.trim(), email: s.email.trim(), age: s.age, time: '6pm', event: EVENT.id, optIn: true })
-    })
-      .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-      .then((data) => {
-        const parsed = parseCount(data);
-        const next = parsed != null ? parsed : (this.state.count || 0) + 1;
-        this.setState({ submitted: true, submitting: false, errors: {}, count: next });
-        clarityEvent('signup_success');
-        clarityUpgrade('rsvp-submitted');
-      })
-      .catch(() => {
-        this.setState({ submitting: false, submitError: SIGNUP_ERROR });
-        clarityEvent('signup_error');
-      });
-  };
-
-  onShare = () => {
-    clarityEvent('share_click');
-    const data = { title: 'Join the Cypher', text: EVENT.shareText, url: EVENT.pageUrl };
-    if (navigator.share) { navigator.share(data).catch(() => {}); return; }
-    const done = () => this.setState({ shared: true });
-    try { navigator.clipboard.writeText(EVENT.shareText + ' ' + EVENT.pageUrl).then(done, done); } catch (e) { done(); }
-  };
-
-  renderVals() {
-    const s = this.state;
-    const threshold = this.props.counterThreshold ?? 3;
-    const displayCount = s.count || 0;
-    const ages = [];
-    for (let a = 7; a <= 12; a++) ages.push({ value: String(a), label: String(a) });
-    ages.push({ value: '13+', label: '13+' });
-    return {
-      name: s.name, email: s.email, age: s.age, modalOpen: s.modalOpen,
-      ageColor: s.age ? '#F0E6D2' : 'rgba(240,230,210,.34)',
-      openForm: () => { clarityEvent('open_form'); this.setState({ modalOpen: true }); },
-      closeForm: () => this.setState({ modalOpen: false }),
-      onName: this.setField('name'),
-      onEmail: this.setField('email'),
-      onAge: this.setField('age'),
-      onSubmit: this.onSubmit,
-      ageOpts: ages,
-      errName: s.errors.name || false,
-      errEmail: s.errors.email || false,
-      errAge: s.errors.age || false,
-      showForm: !s.submitted,
-      showThanks: s.submitted,
-      submitting: s.submitting,
-      submitLabel: s.submitting ? 'Counting you in…' : 'Count me in',
-      submitOpacity: s.submitting ? 0.7 : 1,
-      showCount: s.count != null && s.count >= threshold,
-      countLabel: EVENT.day + ' · ' + displayCount + (displayCount === 1 ? ' dancer' : ' dancers') + ' signed up',
-      pillLabel: EVENT.pill,
-      eventDay: EVENT.day,
-      calendarUrl: EVENT.calendarUrl,
-      onCalendar: () => clarityEvent('calendar_click'),
-      onShare: this.onShare,
-      shareLabel: s.shared ? 'Link copied' : 'Bring a friend',
-      submitError: s.submitError || false
-    };
-  }
-}
-
-</script>
+      <h1 id="cypher-thanks">Thanks for coming to the <span>Cypher</span></h1>
+      <p>Whether you jumped in or cheered from the circle, thanks for being part of it.</p>
+      <p>Want to keep dancing? Ask Palm Springs Dance Academy about hip-hop classes.</p>
+      <a class="cta" href="mailto:academy@nickersonrossidance.com?subject=Hip-hop%20classes">Ask about hip-hop classes</a>
+    </section>
+  </main>
 </body>
 </html>
